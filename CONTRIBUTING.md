@@ -41,6 +41,22 @@ Utilities and extensions should be layered on top of the core and must preserve 
 * Prefer clarity over cleverness
 * Expect discussion — design matters here
 
+Start work from `dev` with a Pyfect issue. Include its number in the branch name,
+such as `feature/38-effect-enhance`. The accepted prefixes for PRs into `dev` are
+`feature`, `fix`, `docs`, `refactor`, `chore`, `test`, and `ci`.
+
+Put the tracking issue on its own line in the PR description.
+
+- Use `Refs #38` when the PR advances the issue.
+- Use `Closes #38` when the PR completes the issue. Put `Closes #38` on its own
+  line in a commit message too, so GitHub closes the issue when the commit reaches `main`.
+
+Use **Create a merge commit** for work PRs into `dev` and promotions from `dev` into
+`main`. A promotion can cover several issues.
+
+For a hotfix, branch from `main` with a name like `hotfix/42-fix-cleanup`. Open a PR
+into `main` from the Pyfect repository and put `Closes #42` in the description.
+
 ---
 
 ## Local checks and documentation
