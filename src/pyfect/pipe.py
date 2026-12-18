@@ -5,18 +5,7 @@ Inspired by Effect TS pipe function.
 """
 
 from collections.abc import Callable
-from typing import Any, TypeVar, overload
-
-A = TypeVar("A")
-B = TypeVar("B")
-C = TypeVar("C")
-D = TypeVar("D")
-E = TypeVar("E")
-F = TypeVar("F")
-G = TypeVar("G")
-H = TypeVar("H")
-I = TypeVar("I")  # noqa: E741
-J = TypeVar("J")
+from typing import Any, overload
 
 
 # Overloads for type safety with different numbers of functions
@@ -25,19 +14,21 @@ def pipe[A](value: A, /) -> A: ...
 
 
 @overload
-def pipe(value: A, f1: Callable[[A], B], /) -> B: ...
+def pipe[A, B](value: A, f1: Callable[[A], B], /) -> B: ...
 
 
 @overload
-def pipe(value: A, f1: Callable[[A], B], f2: Callable[[B], C], /) -> C: ...
+def pipe[A, B, C](value: A, f1: Callable[[A], B], f2: Callable[[B], C], /) -> C: ...
 
 
 @overload
-def pipe(value: A, f1: Callable[[A], B], f2: Callable[[B], C], f3: Callable[[C], D], /) -> D: ...
+def pipe[A, B, C, D](
+    value: A, f1: Callable[[A], B], f2: Callable[[B], C], f3: Callable[[C], D], /
+) -> D: ...
 
 
 @overload
-def pipe(
+def pipe[A, B, C, D, E](
     value: A,
     f1: Callable[[A], B],
     f2: Callable[[B], C],
@@ -48,7 +39,7 @@ def pipe(
 
 
 @overload
-def pipe(
+def pipe[A, B, C, D, E, F](
     value: A,
     f1: Callable[[A], B],
     f2: Callable[[B], C],
@@ -60,7 +51,7 @@ def pipe(
 
 
 @overload
-def pipe(
+def pipe[A, B, C, D, E, F, G](
     value: A,
     f1: Callable[[A], B],
     f2: Callable[[B], C],
@@ -73,7 +64,7 @@ def pipe(
 
 
 @overload
-def pipe(
+def pipe[A, B, C, D, E, F, G, H](
     value: A,
     f1: Callable[[A], B],
     f2: Callable[[B], C],
@@ -87,7 +78,7 @@ def pipe(
 
 
 @overload
-def pipe(
+def pipe[A, B, C, D, E, F, G, H, I](
     value: A,
     f1: Callable[[A], B],
     f2: Callable[[B], C],
@@ -102,7 +93,7 @@ def pipe(
 
 
 @overload
-def pipe(
+def pipe[A, B, C, D, E, F, G, H, I, J](
     value: A,
     f1: Callable[[A], B],
     f2: Callable[[B], C],
@@ -115,6 +106,123 @@ def pipe(
     f9: Callable[[I], J],
     /,
 ) -> J: ...
+
+
+@overload
+def pipe[A, B, C, D, E, F, G, H, I, J, K](
+    value: A,
+    f1: Callable[[A], B],
+    f2: Callable[[B], C],
+    f3: Callable[[C], D],
+    f4: Callable[[D], E],
+    f5: Callable[[E], F],
+    f6: Callable[[F], G],
+    f7: Callable[[G], H],
+    f8: Callable[[H], I],
+    f9: Callable[[I], J],
+    f10: Callable[[J], K],
+    /,
+) -> K: ...
+
+
+@overload
+def pipe[A, B, C, D, E, F, G, H, I, J, K, L](
+    value: A,
+    f1: Callable[[A], B],
+    f2: Callable[[B], C],
+    f3: Callable[[C], D],
+    f4: Callable[[D], E],
+    f5: Callable[[E], F],
+    f6: Callable[[F], G],
+    f7: Callable[[G], H],
+    f8: Callable[[H], I],
+    f9: Callable[[I], J],
+    f10: Callable[[J], K],
+    f11: Callable[[K], L],
+    /,
+) -> L: ...
+
+
+@overload
+def pipe[A, B, C, D, E, F, G, H, I, J, K, L, M](
+    value: A,
+    f1: Callable[[A], B],
+    f2: Callable[[B], C],
+    f3: Callable[[C], D],
+    f4: Callable[[D], E],
+    f5: Callable[[E], F],
+    f6: Callable[[F], G],
+    f7: Callable[[G], H],
+    f8: Callable[[H], I],
+    f9: Callable[[I], J],
+    f10: Callable[[J], K],
+    f11: Callable[[K], L],
+    f12: Callable[[L], M],
+    /,
+) -> M: ...
+
+
+@overload
+def pipe[A, B, C, D, E, F, G, H, I, J, K, L, M, N](
+    value: A,
+    f1: Callable[[A], B],
+    f2: Callable[[B], C],
+    f3: Callable[[C], D],
+    f4: Callable[[D], E],
+    f5: Callable[[E], F],
+    f6: Callable[[F], G],
+    f7: Callable[[G], H],
+    f8: Callable[[H], I],
+    f9: Callable[[I], J],
+    f10: Callable[[J], K],
+    f11: Callable[[K], L],
+    f12: Callable[[L], M],
+    f13: Callable[[M], N],
+    /,
+) -> N: ...
+
+
+@overload
+def pipe[A, B, C, D, E, F, G, H, I, J, K, L, M, N, O](
+    value: A,
+    f1: Callable[[A], B],
+    f2: Callable[[B], C],
+    f3: Callable[[C], D],
+    f4: Callable[[D], E],
+    f5: Callable[[E], F],
+    f6: Callable[[F], G],
+    f7: Callable[[G], H],
+    f8: Callable[[H], I],
+    f9: Callable[[I], J],
+    f10: Callable[[J], K],
+    f11: Callable[[K], L],
+    f12: Callable[[L], M],
+    f13: Callable[[M], N],
+    f14: Callable[[N], O],
+    /,
+) -> O: ...
+
+
+@overload
+def pipe[A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P](
+    value: A,
+    f1: Callable[[A], B],
+    f2: Callable[[B], C],
+    f3: Callable[[C], D],
+    f4: Callable[[D], E],
+    f5: Callable[[E], F],
+    f6: Callable[[F], G],
+    f7: Callable[[G], H],
+    f8: Callable[[H], I],
+    f9: Callable[[I], J],
+    f10: Callable[[J], K],
+    f11: Callable[[K], L],
+    f12: Callable[[L], M],
+    f13: Callable[[M], N],
+    f14: Callable[[N], O],
+    f15: Callable[[O], P],
+    /,
+) -> P: ...
 
 
 def pipe(value: object, *fns: Callable[..., Any]) -> object:

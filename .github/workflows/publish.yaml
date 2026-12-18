@@ -19,21 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: "0.13.17"
           python-version: "3.13"
 
-      - name: Install build dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install build twine
-
       - name: Build package
-        run: python -m build
+        run: uv build
 
       - name: Check package
-        run: twine check dist/*
+        run: uv run --locked --only-group release twine check --strict dist/*
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v6
@@ -78,12 +74,3 @@ jobs:
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
-
-      - name: Trigger ReadTheDocs rebuild for latest and stable
-        run: |
-          curl -X POST \
-            -H "Authorization: Token ${{ secrets.RTD_TOKEN }}" \
-            https://readthedocs.org/api/v3/projects/pyfect/versions/latest/builds/
-          curl -X POST \
-            -H "Authorization: Token ${{ secrets.RTD_TOKEN }}" \
-            https://readthedocs.org/api/v3/projects/pyfect/versions/stable/builds/
