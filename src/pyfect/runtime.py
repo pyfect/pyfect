@@ -352,8 +352,7 @@ def run_sync[A, E](effect: Effect[A, E, Never]) -> A:
 
     Raises:
         BaseException: If the effect fails with an exception error value (re-raised as-is)
-        RuntimeError: If the effect fails with a non-exception error value, or contains async
-        primitives
+        RuntimeError: If the effect fails with a non-exception value or uses an async primitive
     """
     return _run_sync(effect, context_module.empty(), {})
 

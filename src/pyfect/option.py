@@ -367,7 +367,7 @@ def all[K, A](options: dict[K, Option[A]]) -> Option[dict[K, A]]: ...
 
 def all[A, K](
     options: list[Option[A]] | dict[K, Option[A]],
-) -> Option[list[A]] | Option[dict[K, A]]:  # type: ignore[misc]
+) -> Option[list[A]] | Option[dict[K, A]]:
     """
     Combine a list or dict of Options into a single Option.
 
@@ -375,13 +375,11 @@ def all[A, K](
     If any element is Nothing, returns Nothing.
 
     Note:
-        For heterogeneous collections (elements with different value types),
-        the type checker will not infer the correct type automatically. You
-        should provide an explicit type annotation and suppress the error:
+        Annotate heterogeneous collections with the union of their value types.
 
         ```python
         options: list[Option[int | str]] = [some(1), some("hello")]
-        result: Option[list[int | str]] = all(options)  # type: ignore[arg-type]
+        result: Option[list[int | str]] = all(options)
         ```
 
     Example:
@@ -392,11 +390,11 @@ def all[A, K](
         ```
     """
     if isinstance(options, dict):
-        result: dict[K, A] = {}  # type: ignore[valid-type]
+        result: dict[K, A] = {}
         for key, opt in options.items():
             match opt:
                 case Some(value):
-                    result[key] = value  # type: ignore[index]
+                    result[key] = value
                 case Nothing():
                     return NOTHING
         return Some(result)

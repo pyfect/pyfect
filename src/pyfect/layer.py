@@ -82,14 +82,14 @@ def succeed[Out](tag: type[Out], impl: Out) -> Layer[Out, Never, Never]:
 
 
 @overload
-def merge[Out1, Out2](  # pyright: ignore[reportOverlappingOverload]
+def merge[Out1, Out2](
     l1: Layer[Out1, Never, Never],
     l2: Layer[Out2, Never, Never],
 ) -> Layer[Out1 | Out2, Never, Never]: ...
 
 
 @overload
-def merge[Out1, E1, Out2, E2](  # type: ignore[overload-overlap]
+def merge[Out1, E1, Out2, E2](
     l1: Layer[Out1, E1, Never],
     l2: Layer[Out2, E2, Never],
 ) -> Layer[Out1 | Out2, E1 | E2, Never]: ...
@@ -141,7 +141,7 @@ def merge[Out1, E1, In1, Out2, E2, In2](
             lambda ctx1: Map(l2._effect, lambda ctx2: context_module.merge(ctx1, ctx2)),
         ),
     )
-    return cast(Layer[Out1 | Out2, E1 | E2, In1 | In2], Layer(inner))
+    return Layer(inner)
 
 
 def provide[In, E2 = Never, InOuter = Never](
