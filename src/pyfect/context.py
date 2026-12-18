@@ -213,7 +213,7 @@ def merge[S1, S2](ctx1: Context[S1], ctx2: Context[S2]) -> Context[S1 | S2]:
 def get[S, T](ctx: Context[S], tag: type[T]) -> T:
     """Look up a service by tag. Raises MissingServiceError if not found."""
     try:
-        return ctx._services[tag]  # type: ignore[return-value]
+        return ctx._services[tag]
     except KeyError:
         raise MissingServiceError(tag) from None
 

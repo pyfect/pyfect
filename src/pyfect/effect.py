@@ -261,7 +261,7 @@ def service[S1, S2, S3, S4, S5, S6, S7, S8, S9, S10](
 ]: ...
 
 
-def service(*tags: type) -> Effect:  # type: ignore[type-arg, misc]
+def service(*tags: type) -> Effect[Any, Never, Any]:
     """
     Create an effect that looks up one or more services from the context.
 
@@ -281,12 +281,12 @@ def service(*tags: type) -> Effect:  # type: ignore[type-arg, misc]
     if len(tags) == 1:
         return Service(tags[0])
     t1, t2, *rest = tags
-    result: Effect = FlatMap(  # type: ignore[type-arg]
+    result: Effect[tuple[Any, ...], Never, Any] = FlatMap(
         Service(t1),
-        lambda s1, t=t2: Map(Service(t), lambda s2: (s1, s2)),  # type: ignore[misc]
+        lambda s1, t=t2: Map(Service(t), lambda s2: (s1, s2)),
     )
     for tag in rest:
-        result = FlatMap(result, lambda acc, t=tag: Map(Service(t), lambda s: (*acc, s)))  # type: ignore[misc]
+        result = FlatMap(result, lambda acc, t=tag: Map(Service(t), lambda s: (*acc, s)))
     return result
 
 
@@ -349,7 +349,7 @@ class ProvideCallable[R, E2 = Never](Protocol):
     def __call__[A, E1](self, eff: Effect[A, E1, R]) -> Effect[A, E1 | E2, Never]: ...
 
 
-def provide[R, E2 = Never](  # type: ignore[misc]
+def provide[R, E2 = Never](
     ctx_or_layer: Context[R] | Layer[R, E2, Never],
 ) -> ProvideCallable[R, E2]:
     """
@@ -385,12 +385,12 @@ def provide[R, E2 = Never](  # type: ignore[misc]
         layer_eff = ctx_or_layer._effect
 
         def _apply_layer(eff: Effect[Any, Any, Any]) -> Effect[Any, Any, Any]:
-            return FlatMap(layer_eff, lambda ctx: Provide(eff, ctx))  # type: ignore[return-value]
+            return FlatMap(layer_eff, lambda ctx: Provide(eff, ctx))
 
         return cast(ProvideCallable[R, E2], _apply_layer)
 
     def _apply_ctx(eff: Effect[Any, Any, Any]) -> Effect[Any, Any, Any]:
-        return Provide(eff, ctx_or_layer)  # type: ignore[arg-type]
+        return Provide(eff, ctx_or_layer)
 
     return cast(ProvideCallable[R, E2], _apply_ctx)
 

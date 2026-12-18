@@ -175,13 +175,9 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
+# Generated documentation
 /site
-
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
+.zensical/
 
 # Pyre type checker
 .pyre/

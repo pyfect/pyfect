@@ -270,13 +270,11 @@ def all[R, L, K](
     If any element is Left, returns the first Left encountered.
 
     Note:
-        For heterogeneous collections (elements with different Right types),
-        the type checker will not infer the correct type automatically. You
-        should provide an explicit type annotation and suppress the error:
+        Annotate heterogeneous collections with the union of their Right types.
 
         ```python
         eithers: list[Either[int | str, SomeError]] = [right(1), right("hello")]
-        result: Either[list[int | str], SomeError] = all(eithers)  # type: ignore[arg-type]
+        result: Either[list[int | str], SomeError] = all(eithers)
         ```
 
     Example:
@@ -290,11 +288,11 @@ def all[R, L, K](
         ```
     """
     if isinstance(eithers, dict):
-        result_dict: dict[K, R] = {}  # type: ignore[valid-type]
+        result_dict: dict[K, R] = {}
         for key, e in eithers.items():
             match e:
                 case Right(value):
-                    result_dict[key] = value  # type: ignore[index]
+                    result_dict[key] = value
                 case Left():
                     return cast(Either[dict[K, R], L], e)
         return Right(result_dict)
